@@ -1,0 +1,211 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  role      Role
+  email     String?
+  avatar    String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  profile           StudentProfile?
+  generatedResources GeneratedResource[]
+  learningRecords   LearningRecord[]
+  exerciseAttempts  ExerciseAttempt[]
+  reviewedResources GeneratedResource[] @relation("ReviewedResources")
+  previewSessions   PreviewSession[]
+  projectSessions   ProjectSession[]
+
+  @@map("users")
+}
+
+enum Role {
+  student
+  teacher
+}
+
+model StudentProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique @map("user_id")
+  profileData     Json     @default("{}") @map("profile_data")
+  knowledgeScores Json     @default("{}") @map("knowledge_scores")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("student_profiles")
+}
+
+enum Level {
+  beginner
+  intermediate
+  advanced
+}
+
+model KnowledgeNode {
+  id            String  @id
+  name          String
+  level         Level
+  category      String
+  description   String?
+  parentId      String? @map("parent_id")
+  prerequisites Json    @default("[]")
+  materials     Json    @default("{}")
+  orderIndex    Int     @default(0) @map("order_index")
+
+  parent   KnowledgeNode?  @relation("NodeTree", fields: [parentId], references: [id])
+  children KnowledgeNode[] @relation("NodeTree")
+
+  resources GeneratedResource[]
+  records   LearningRecord[]
+  exercises Exercise[]
+  previewSessions PreviewSession[]
+  projectSessions ProjectSession[]
+
+  @@map("knowledge_nodes")
+}
+
+enum ResourceType {
+  lecture
+  mindmap
+  quiz
+  video_script
+  practice
+  extended
+}
+
+model GeneratedResource {
+  id           String       @id @default(cuid())
+  userId       String       @map("user_id")
+  nodeId       String       @map("node_id")
+  resourceType ResourceType @map("resource_type")
+  content      Json         @default("{}")
+  isReviewed   Boolean      @default(false) @map("is_reviewed")
+  reviewedBy   String?      @map("reviewed_by")
+  createdAt    DateTime     @default(now()) @map("created_at")
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  node     KnowledgeNode @relation(fields: [nodeId], references: [id])
+  reviewer User?         @relation("ReviewedResources", fields: [reviewedBy], references: [id])
+
+  @@map("generated_resources")
+}
+
+enum Action {
+  view_knowledge
+  generate_resource
+  read_resource
+  start_exercise
+  complete_exercise
+  ask_question
+  view_path
+  receive_push
+  preview_start
+  preview_complete
+  code_marked
+  project_start
+  project_submit
+  project_reviewed
+}
+
+model LearningRecord {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  nodeId    String?  @map("node_id")
+  action    Action
+  metadata  Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  node KnowledgeNode? @relation(fields: [nodeId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([nodeId])
+  @@map("learning_records")
+}
+
+model Exercise {
+  id               String   @id @default(cuid())
+  nodeId           String   @map("node_id")
+  questions        Json     @default("[]")
+  generatedByAgent Boolean  @default(true) @map("generated_by_agent")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  node     KnowledgeNode     @relation(fields: [nodeId], references: [id])
+  attempts ExerciseAttempt[]
+
+  @@map("exercises")
+}
+
+model ExerciseAttempt {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  exerciseId String   @map("exercise_id")
+  answers    Json     @default("{}")
+  score      Int?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+
+  @@index([userId, createdAt])
+  @@map("exercise_attempts")
+}
+
+model PreviewSession {
+  id              String    @id @default(cuid())
+  userId          String    @map("user_id")
+  nodeId          String    @map("node_id")
+  tier            String    @default("standard")
+  status          String    @default("active")
+  chatMessages    Json      @default("[]")  @map("chat_messages")
+  quizAnswers     Json      @default("[]")  @map("quiz_answers")
+  summary         String?                   @db.Text
+  aiAnalysis      Json?                     @map("ai_analysis")
+  profileDelta    Json?                     @map("profile_delta")
+  teacherOverride Json?                     @map("teacher_override")
+  startedAt       DateTime  @default(now()) @map("started_at")
+  completedAt     DateTime?                 @map("completed_at")
+
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  node KnowledgeNode  @relation(fields: [nodeId], references: [id])
+  projectSessions ProjectSession[]
+
+  @@index([userId, nodeId])
+  @@index([status])
+  @@map("preview_sessions")
+}
+
+model ProjectSession {
+  id               String    @id @default(cuid())
+  userId           String    @map("user_id")
+  nodeId           String    @map("node_id")
+  previewSessionId String?   @map("preview_session_id")
+  status           String    @default("in_progress")
+  guideContent     Json      @default("{}")   @map("guide_content")
+  codeSubmission   Json      @default("{}")   @map("code_submission")
+  markedLines      Json      @default("[]")   @map("marked_lines")
+  reportContent    Json      @default("{}")   @map("report_content")
+  aiInitialReview  Json?                      @map("ai_initial_review")
+  teacherReview    Json?                      @map("teacher_review")
+  finalFeedback    String?   @db.Text         @map("final_feedback")
+  startedAt        DateTime  @default(now())  @map("started_at")
+  submittedAt      DateTime?                  @map("submitted_at")
+  reviewedAt       DateTime?                  @map("reviewed_at")
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  node           KnowledgeNode  @relation(fields: [nodeId], references: [id])
+  previewSession PreviewSession? @relation(fields: [previewSessionId], references: [id])
+
+  @@index([userId, nodeId])
+  @@index([status])
+  @@map("project_sessions")
+}

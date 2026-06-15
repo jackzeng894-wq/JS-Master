@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  # Next.js 应用
+  app:
+    build: .
+    ports:
+      - "3001:3000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=mysql://jsmaster:jsmaster123@db:3306/jsmaster
+      - CHROMA_URL=http://chroma:8000
+    depends_on:
+      db:
+        condition: service_healthy
+      chroma:
+        condition: service_started
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+
+  # MySQL 8.0
+  db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=root123
+      - MYSQL_DATABASE=jsmaster
+      - MYSQL_USER=jsmaster
+      - MYSQL_PASSWORD=jsmaster123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Chroma 向量数据库
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - chromadata:/chroma/chroma
+
+volumes:
+  mysqldata:
+  chromadata:

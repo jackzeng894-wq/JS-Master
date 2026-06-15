@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build artifacts
+.next/
+out/
+
+# Environment (contains real Spark API credentials)
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+coverage/
+.nyc_output/
+
+# Uploads (user-generated runtime data)
+uploads/
+
+# Course progress (runtime per-user data)
+data/course-progress/
+
+# ChromaDB local data
+chroma-data/
+
+# Claude Code
+.claude/
+
+# Misc
+logs/
+*.log

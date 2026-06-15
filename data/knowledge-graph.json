@@ -1,0 +1,185 @@
+{
+  "nodes": [
+    {
+      "id": "variables",
+      "name": "变量与数据类型",
+      "level": "beginner",
+      "category": "基础语法",
+      "description": "JavaScript 的基本数据类型和变量声明",
+      "parentId": null,
+      "prerequisites": [],
+      "orderIndex": 1
+    },
+    {
+      "id": "operators",
+      "name": "运算符与表达式",
+      "level": "beginner",
+      "category": "基础语法",
+      "description": "算术、比较、逻辑运算符及表达式求值",
+      "parentId": null,
+      "prerequisites": ["variables"],
+      "orderIndex": 2
+    },
+    {
+      "id": "control-flow",
+      "name": "流程控制",
+      "level": "beginner",
+      "category": "基础语法",
+      "description": "条件判断与循环控制语句",
+      "parentId": null,
+      "prerequisites": ["operators"],
+      "orderIndex": 3
+    },
+    {
+      "id": "functions-basic",
+      "name": "函数基础",
+      "level": "beginner",
+      "category": "核心概念",
+      "description": "函数声明、参数、返回值与作用域入门",
+      "parentId": null,
+      "prerequisites": ["control-flow"],
+      "orderIndex": 4
+    },
+    {
+      "id": "dom-basics",
+      "name": "DOM 基础",
+      "level": "beginner",
+      "category": "浏览器",
+      "description": "文档对象模型基础操作与事件入门",
+      "parentId": null,
+      "prerequisites": ["functions-basic"],
+      "orderIndex": 5
+    },
+    {
+      "id": "events",
+      "name": "事件处理",
+      "level": "beginner",
+      "category": "浏览器",
+      "description": "事件监听、事件对象与事件委托",
+      "parentId": null,
+      "prerequisites": ["dom-basics"],
+      "orderIndex": 6
+    },
+    {
+      "id": "scope",
+      "name": "作用域与执行上下文",
+      "level": "intermediate",
+      "category": "核心概念",
+      "description": "词法作用域、执行上下文栈与变量提升",
+      "parentId": null,
+      "prerequisites": ["functions-basic"],
+      "orderIndex": 7
+    },
+    {
+      "id": "closure",
+      "name": "闭包",
+      "level": "intermediate",
+      "category": "核心概念",
+      "description": "闭包原理、应用场景与常见陷阱",
+      "parentId": null,
+      "prerequisites": ["scope"],
+      "orderIndex": 8
+    },
+    {
+      "id": "prototype",
+      "name": "原型与继承",
+      "level": "intermediate",
+      "category": "核心概念",
+      "description": "原型链、构造函数与多种继承模式",
+      "parentId": null,
+      "prerequisites": ["functions-basic"],
+      "orderIndex": 9
+    },
+    {
+      "id": "async-basics",
+      "name": "异步编程基础",
+      "level": "intermediate",
+      "category": "异步编程",
+      "description": "回调、事件循环与异步编程基本概念",
+      "parentId": null,
+      "prerequisites": ["functions-basic", "scope"],
+      "orderIndex": 10
+    },
+    {
+      "id": "promise",
+      "name": "Promise 与 Async/Await",
+      "level": "intermediate",
+      "category": "异步编程",
+      "description": "Promise 链式调用、错误处理与 async/await 语法",
+      "parentId": null,
+      "prerequisites": ["async-basics"],
+      "orderIndex": 11
+    },
+    {
+      "id": "es6-features",
+      "name": "ES6+ 核心特性",
+      "level": "intermediate",
+      "category": "语言进阶",
+      "description": "解构、展开运算符、箭头函数、模板字符串等",
+      "parentId": null,
+      "prerequisites": ["functions-basic"],
+      "orderIndex": 12
+    },
+    {
+      "id": "modules",
+      "name": "模块化",
+      "level": "intermediate",
+      "category": "工程化",
+      "description": "ES Modules、CommonJS 与现代模块化方案",
+      "parentId": null,
+      "prerequisites": ["functions-basic", "es6-features"],
+      "orderIndex": 13
+    },
+    {
+      "id": "event-loop",
+      "name": "事件循环机制",
+      "level": "advanced",
+      "category": "运行时原理",
+      "description": "宏任务、微任务与浏览器事件循环深度解析",
+      "parentId": null,
+      "prerequisites": ["promise", "async-basics"],
+      "orderIndex": 14
+    },
+    {
+      "id": "v8-engine",
+      "name": "V8 引擎原理",
+      "level": "advanced",
+      "category": "运行时原理",
+      "description": "JIT 编译、隐藏类、内联缓存与垃圾回收",
+      "parentId": null,
+      "prerequisites": ["event-loop"],
+      "orderIndex": 15
+    },
+    {
+      "id": "performance",
+      "name": "性能优化",
+      "level": "advanced",
+      "category": "工程化",
+      "description": "渲染优化、内存管理、代码分割与性能分析工具",
+      "parentId": null,
+      "prerequisites": ["event-loop"],
+      "orderIndex": 16
+    },
+    {
+      "id": "design-patterns",
+      "name": "设计模式",
+      "level": "advanced",
+      "category": "工程化",
+      "description": "常见 JS 设计模式：观察者、单例、工厂、装饰器等",
+      "parentId": null,
+      "prerequisites": ["closure", "prototype"],
+      "orderIndex": 17
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript 进阶",
+      "level": "advanced",
+      "category": "语言进阶",
+      "description": "泛型、条件类型、工具类型与声明文件编写",
+      "parentId": null,
+      "prerequisites": ["es6-features", "modules"],
+      "orderIndex": 18
+    }
+  ],
+  "edges": []
+}

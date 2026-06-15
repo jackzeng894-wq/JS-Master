@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build artifacts
+.next/
+out/
+
+# Environment (use docker-compose env instead)
+.env
+.env.local
+.env.production
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Tests
+coverage/
+.nyc_output/
+
+# Uploads (mounted as volume)
+uploads/
+
+# ChromaDB local data
+chroma-data/
+
+# Claude Code
+.claude/
+
+# Misc
+*.md
+!CLAUDE.md
+logs/
+*.log

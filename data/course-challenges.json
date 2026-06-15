@@ -1,0 +1,349 @@
+{
+  "variables": [
+    {
+      "id": "var-01",
+      "title": "变量声明与类型检测",
+      "description": "创建三个不同类型的变量，分别用 typeof 输出它们的类型。\n要求：\n1. 声明一个 const 字符串 name，值为你的名字\n2. 声明一个 let 数字 age，值为你的年龄\n3. 声明一个 const 布尔值 isStudent，值为 true\n4. 依次用 console.log(typeof ...) 输出每个变量的类型",
+      "initialCode": "// 在这里声明三个变量\n\n\n\n// 输出每个变量的类型\n\n\n",
+      "testCases": [
+        { "input": "typeof name", "expectedOutput": "\"string\"" },
+        { "input": "typeof age", "expectedOutput": "\"number\"" },
+        { "input": "typeof isStudent", "expectedOutput": "\"boolean\"" }
+      ],
+      "judgeType": "exact",
+      "hint": "使用 const 声明常量，let 声明可变的变量。typeof 运算符返回变量类型的字符串。"
+    },
+    {
+      "id": "var-02",
+      "title": "基本类型 vs 引用类型",
+      "description": "理解值传递和引用传递的区别。\n1. 声明一个数字变量 a = 10\n2. 将 a 赋值给 b，然后修改 b = 20\n3. console.log(a) — 观察 a 是否受影响\n4. 创建一个对象 obj1 = { x: 1 }\n5. 将 obj1 赋值给 obj2，然后修改 obj2.x = 99\n6. console.log(obj1.x) — 观察 obj1 是否受影响",
+      "initialCode": "// 基本类型：值传递\n\n\n\n\n\n// 引用类型：引用传递\n\n\n\n",
+      "testCases": [
+        { "input": "a", "expectedOutput": "10" },
+        { "input": "obj1.x", "expectedOutput": "99" }
+      ],
+      "judgeType": "exact",
+      "hint": "基本类型复制的是值本身，引用类型复制的是内存地址。"
+    }
+  ],
+  "operators": [
+    {
+      "id": "op-01",
+      "title": "严格相等 vs 宽松相等",
+      "description": "测试你对 == 和 === 的理解。\n用 console.log 输出以下比较的结果：\n1. `5 === '5'`\n2. `5 == '5'`\n3. `0 === false`\n4. `0 == false`\n5. `null === undefined`\n6. `null == undefined`",
+      "initialCode": "// 输出每个比较的结果\n\n\n\n\n\n",
+      "testCases": [
+        { "input": "5 === '5'", "expectedOutput": "false" },
+        { "input": "5 == '5'", "expectedOutput": "true" },
+        { "input": "0 === false", "expectedOutput": "false" },
+        { "input": "0 == false", "expectedOutput": "true" },
+        { "input": "null === undefined", "expectedOutput": "false" },
+        { "input": "null == undefined", "expectedOutput": "true" }
+      ],
+      "judgeType": "exact",
+      "hint": "=== 同时比较值和类型，== 会先做类型转换再比较。null == undefined 是特殊规则。"
+    },
+    {
+      "id": "op-02",
+      "title": "空值合并运算符 ??",
+      "description": "理解 ?? 和 || 的区别。\n给定以下场景，分别用 || 和 ?? 给变量赋值默认值：\n1. count = 0，用 || 设默认值 10，输出结果\n2. count = 0，用 ?? 设默认值 10，输出结果\n3. name = ''，用 || 设默认值 '匿名'，输出结果\n4. name = ''，用 ?? 设默认值 '匿名'，输出结果\n5. user = null，用 || 设默认值 'Guest'，输出结果\n6. user = null，用 ?? 设默认值 'Guest'，输出结果",
+      "initialCode": "// 测试 || 和 ?? 的差异\nlet count = 0;\nlet name = '';\nlet user = null;\n\n// 你的代码：分别输出每种组合的结果\n\n\n",
+      "testCases": [
+        { "input": "0 || 10", "expectedOutput": "10" },
+        { "input": "0 ?? 10", "expectedOutput": "0" },
+        { "input": "'' || '匿名'", "expectedOutput": "\"匿名\"" },
+        { "input": "'' ?? '匿名'", "expectedOutput": "\"\"" }
+      ],
+      "judgeType": "exact",
+      "hint": "|| 把 0、''、false 都当作 falsy；?? 只拦截 null 和 undefined。"
+    }
+  ],
+  "control-flow": [
+    {
+      "id": "cf-01",
+      "title": "成绩等级判断",
+      "description": "用 if...else if...else 实现成绩等级判断。\n给定变量 score = 85，请：\n1. >= 90 输出 '优秀'\n2. >= 75 输出 '良好'\n3. >= 60 输出 '及格'\n4. < 60 输出 '不及格'\n\n输出最终等级。修改 score 为 58，再次验证输出。",
+      "initialCode": "let score = 85;\n\n// 你的 if...else 判断\n\n\n\n\n\n\n// 修改 score 再测一次\nscore = 58;\n\n\n\n\n",
+      "testCases": [
+        { "input": "JSON.stringify(score===85 ? '良好' : score===58 ? '不及格' : '?')", "expectedOutput": "\"不及格\"" }
+      ],
+      "judgeType": "ai",
+      "hint": "if...else if...else 从上到下依次判断，第一个匹配的条件执行后跳出。"
+    },
+    {
+      "id": "cf-02",
+      "title": "for 循环求和",
+      "description": "用 for 循环计算 1 到 100 之间所有偶数的和。\n要求：\n1. 用 for 循环遍历 1 到 100\n2. 判断是否是偶数（i % 2 === 0）\n3. 累加到变量 sum\n4. console.log(sum) 输出最终结果",
+      "initialCode": "// 用 for 循环计算 1~100 的偶数和\nlet sum = 0;\n\n\n\n",
+      "testCases": [
+        { "input": "sum", "expectedOutput": "2550" }
+      ],
+      "judgeType": "exact",
+      "hint": "1~100 的偶数：2, 4, 6, ..., 100。可以用 i % 2 === 0 判断偶数。"
+    }
+  ],
+  "functions-basic": [
+    {
+      "id": "fn-01",
+      "title": "编写你的第一个函数",
+      "description": "编写函数 calculateGrade(score)，接收一个数字参数 score，返回等级字符串。\n规则：>= 90 → 'A'，>= 80 → 'B'，>= 70 → 'C'，>= 60 → 'D'，< 60 → 'F'。\n\n然后用 console.log 测试：\n- calculateGrade(95) → 'A'\n- calculateGrade(72) → 'C'\n- calculateGrade(55) → 'F'",
+      "initialCode": "// 编写 calculateGrade 函数\n\n\n\n\n\n\n\n// 测试\nconsole.log(calculateGrade(95));\nconsole.log(calculateGrade(72));\nconsole.log(calculateGrade(55));\n",
+      "testCases": [
+        { "input": "calculateGrade(95)", "expectedOutput": "\"A\"" },
+        { "input": "calculateGrade(72)", "expectedOutput": "\"C\"" },
+        { "input": "calculateGrade(55)", "expectedOutput": "\"F\"" }
+      ],
+      "judgeType": "exact",
+      "hint": "使用 function 关键字或箭头函数。函数体内用 if...else if...else 判断并 return。"
+    },
+    {
+      "id": "fn-02",
+      "title": "箭头函数与数组 map",
+      "description": "用箭头函数处理数组。\n给定数组 numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]，请：\n1. 用 map + 箭头函数，将每个数字翻倍，结果存到 doubled\n2. 用 filter + 箭头函数，筛选出 > 5 的数字，结果存到 filtered\n3. console.log(doubled)\n4. console.log(filtered)",
+      "initialCode": "const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n\n// 翻倍\n\n// 筛选 > 5\n\n\n\n",
+      "testCases": [
+        { "input": "JSON.stringify(doubled)", "expectedOutput": "[2,4,6,8,10,12,14,16,18,20]" },
+        { "input": "JSON.stringify(filtered)", "expectedOutput": "[6,7,8,9,10]" }
+      ],
+      "judgeType": "exact",
+      "hint": "numbers.map(n => n * 2)；numbers.filter(n => n > 5)。"
+    }
+  ],
+  "dom-basics": [
+    {
+      "id": "dom-01",
+      "title": "DOM 元素操作",
+      "description": "模拟 DOM 元素创建和属性设置。\n要完成的任务（在代码沙箱中模拟）：\n1. 用 createElement 创建一个 div 元素\n2. 设置其 className 为 'card'\n3. 用 textContent 设置文本为 'Hello DOM'\n4. 用 setAttribute 设置自定义属性 data-id 为 '001'\n5. console.log 输出元素的 outerHTML（模拟）",
+      "initialCode": "// 模拟 DOM 操作\n// 由于沙箱限制，我们用对象模拟 DOM\n\nconst card = {\n  tagName: 'div',\n  className: '',\n  textContent: '',\n  attributes: {},\n  setAttribute(name, value) {\n    this.attributes[name] = value;\n  },\n  get outerHTML() {\n    const attrs = Object.entries(this.attributes).map(([k,v]) => ` + '`${k}=\"${v}\"`' + `).join('');\n    return ` + '`<${this.tagName} class=\"${this.className}\"${attrs}>${this.textContent}</${this.tagName}>`' + `;\n  }\n};\n\n// 设置属性\n\n\n\n\n\nconsole.log(card.outerHTML);\n",
+      "testCases": [
+        { "input": "card.className", "expectedOutput": "\"card\"" },
+        { "input": "card.textContent", "expectedOutput": "\"Hello DOM\"" },
+        { "input": "card.attributes['data-id']", "expectedOutput": "\"001\"" }
+      ],
+      "judgeType": "exact",
+      "hint": "用 className 设置类，textContent 设置安全文本，setAttribute 设置自定义属性。"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-01",
+      "title": "事件委托实现",
+      "description": "模拟事件委托模式。给定一个列表项数组，实现：\n1. 创建一个 handleClick 函数，接收 event 对象\n2. 用 event.target 判断点击的是否是按钮（通过 matches('.btn') 判断）\n3. 如果是，输出 '点击了：' + target.textContent\n\n用 console.log 模拟测试两个场景：\n- 点击了删除按钮\n- 点击了普通文本（不应触发）",
+      "initialCode": "// 模拟事件委托\nfunction handleClick(event) {\n  // 在这里写事件委托逻辑\n  const target = event.target;\n  \n  \n}\n\n// 模拟测试\nconst mockEvent1 = { target: { matches: (s) => s === '.btn', textContent: '删除' } };\nconst mockEvent2 = { target: { matches: (s) => s === '.btn', textContent: '普通文本' } };\n\n// 修改 mockEvent2 使其不匹配\nconst mockEvent2Fixed = { target: { matches: (s) => false, textContent: '普通文本' } };\n\nhandleClick(mockEvent1);\nhandleClick(mockEvent2Fixed);\n",
+      "testCases": [],
+      "judgeType": "ai",
+      "hint": "用 target.matches(selector) 判断元素是否匹配 CSS 选择器。"
+    }
+  ],
+  "scope": [
+    {
+      "id": "sc-01",
+      "title": "块级作用域 vs 函数作用域",
+      "description": "理解 let 和 var 的作用域差异。\n1. 在代码块 { } 中用 var 声明 a = 'var'\n2. 在代码块 { } 中用 let 声明 b = 'let'\n3. 在代码块外部 console.log(a) — 应该能访问\n4. 在代码块外部尝试 console.log(typeof b) — 应该输出 'undefined'（因为 b 在块外不可见）",
+      "initialCode": "// 测试块级作用域\n{\n  var a = 'var';\n  let b = 'let';\n}\n\nconsole.log(a);\nconsole.log(typeof b);\n",
+      "testCases": [
+        { "input": "a", "expectedOutput": "\"var\"" },
+        { "input": "typeof b", "expectedOutput": "\"undefined\"" }
+      ],
+      "judgeType": "exact",
+      "hint": "var 没有块级作用域，只受函数作用域限制。let/const 严格受花括号限制。"
+    },
+    {
+      "id": "sc-02",
+      "title": "循环中的 var vs let",
+      "description": "修复循环中闭包引用的经典 bug。\n下面的代码用 var 声明循环变量，导致所有回调输出相同值。\n请用 let 重写，使每个回调输出正确的索引值 0, 1, 2。\n\n提示：用数组收集结果字符串，然后 for...of 输出。",
+      "initialCode": "// 下面的代码有问题：全部输出 3\n// for (var i = 0; i < 3; i++) {\n//   setTimeout(() => console.log(i), 10);\n// }\n\n// 你的修复：用 let 重写\nconst results = [];\nfor (let i = 0; i < 3; i++) {\n  // 模拟异步，立即收集结果\n  results.push(i);\n}\n\n// 输出结果\nfor (const r of results) {\n  console.log(r);\n}\n",
+      "testCases": [
+        { "input": "JSON.stringify(results)", "expectedOutput": "[0,1,2]" }
+      ],
+      "judgeType": "exact",
+      "hint": "把 var 改成 let。let 在每次循环迭代中创建新的绑定。"
+    }
+  ],
+  "closure": [
+    {
+      "id": "cl-01",
+      "title": "创建计数器闭包",
+      "description": "实现 createCounter 函数，返回一个包含 increment、decrement、getValue 方法的对象。\n内部的 count 变量不能被外部直接访问，只能通过三个方法操作。\n\n测试：\nconst counter = createCounter();\ncounter.increment(); // 1\ncounter.increment(); // 2\ncounter.decrement(); // 1\nconsole.log(counter.getValue()); // 1\nconsole.log(typeof counter.count); // undefined — 私有！",
+      "initialCode": "function createCounter() {\n  // 在这里实现\n  \n  \n  \n}\n\nconst counter = createCounter();\nconsole.log(counter.increment());\nconsole.log(counter.increment());\nconsole.log(counter.decrement());\nconsole.log(counter.getValue());\nconsole.log(typeof counter.count);\n",
+      "testCases": [
+        { "input": "counter.increment(); counter.increment(); counter.getValue()", "expectedOutput": "2" },
+        { "input": "typeof counter.count", "expectedOutput": "\"undefined\"" }
+      ],
+      "judgeType": "ai",
+      "hint": "在 createCounter 内部用 let count = 0。返回对象的方法通过闭包访问 count。"
+    },
+    {
+      "id": "cl-02",
+      "title": "函数工厂 — 乘法器",
+      "description": "实现 multiply(factor) 函数，返回一个新函数。\n返回的函数接收一个数字，返回该数字乘以 factor 的结果。\n\n测试：\nconst double = multiply(2);\nconst triple = multiply(3);\nconsole.log(double(5)); // 10\nconsole.log(triple(5)); // 15",
+      "initialCode": "// 实现 multiply 函数工厂\n\n\n\n\nconst double = multiply(2);\nconst triple = multiply(3);\nconsole.log(double(5));\nconsole.log(triple(5));\n",
+      "testCases": [
+        { "input": "double(5)", "expectedOutput": "10" },
+        { "input": "triple(5)", "expectedOutput": "15" }
+      ],
+      "judgeType": "exact",
+      "hint": "multiply 返回一个箭头函数 (n) => n * factor。内层函数通过闭包记住了 factor。"
+    }
+  ],
+  "prototype": [
+    {
+      "id": "pt-01",
+      "title": "原型链方法共享",
+      "description": "用构造函数 + 原型创建 Person 类。\n1. 构造函数 Person(name, age) 初始化 name 和 age\n2. 在 Person.prototype 上添加 greet() 方法，返回 '你好，我是{name}，今年{age}岁'\n3. 创建两个实例 alice 和 bob\n4. console.log(alice.greet())\n5. 验证 alice.greet === bob.greet（方法共享，不重复创建）",
+      "initialCode": "// 实现 Person 构造函数\nfunction Person(name, age) {\n  \n  \n}\n\n// 在原型上添加 greet 方法\n\n\n\n\nconst alice = new Person('Alice', 25);\nconst bob = new Person('Bob', 30);\n\nconsole.log(alice.greet());\nconsole.log(alice.greet === bob.greet);\n",
+      "testCases": [
+        { "input": "alice.greet()", "expectedOutput": "\"你好，我是Alice，今年25岁\"" },
+        { "input": "alice.greet === bob.greet", "expectedOutput": "true" }
+      ],
+      "judgeType": "exact",
+      "hint": "Person.prototype.greet = function() { ... }。原型上的方法在所有实例间共享。"
+    },
+    {
+      "id": "pt-02",
+      "title": "ES6 class 继承",
+      "description": "用 ES6 class 实现继承链。\n1. 创建 Animal 类，构造函数接收 name，有 speak() 方法返回 '{name} 发出声音'\n2. 创建 Dog 类继承 Animal，构造函数接收 name 和 breed，用 super(name) 调用父类\n3. 重写 speak() 方法，返回父类的声音 + ' —— 汪汪！'\n4. 创建实例并测试",
+      "initialCode": "// Animal 类\n\n\n\n\n\n\n// Dog 类继承 Animal\n\n\n\n\n\n\n\nconst dog = new Dog('旺财', '金毛');\nconsole.log(dog.speak());\nconsole.log(dog instanceof Animal);\n",
+      "testCases": [
+        { "input": "dog.speak()", "expectedOutput": "\"旺财 发出声音 —— 汪汪！\"" },
+        { "input": "dog instanceof Animal", "expectedOutput": "true" }
+      ],
+      "judgeType": "exact",
+      "hint": "class Dog extends Animal { constructor(name, breed) { super(name); ... } }"
+    }
+  ],
+  "async-basics": [
+    {
+      "id": "ab-01",
+      "title": "setTimeout 执行顺序",
+      "description": "理解同步和异步代码的执行顺序。\n按顺序输出以下代码的执行结果：\n\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');\n\n——你应该输出 A, C, B（因为 setTimeout 回调是异步的，等同步代码执行完才运行）",
+      "initialCode": "// 观察同步 vs 异步执行顺序\nconst output = [];\nconst origLog = console.log;\nconsole.log = (...args) => { output.push(args[0]); origLog(...args); };\n\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');\n\n// 等待异步回调执行\nsetTimeout(() => {\n  // 验证输出顺序\n  console.log = origLog;\n  console.log('输出顺序：' + output.join(' → '));\n}, 50);\n",
+      "testCases": [],
+      "judgeType": "ai",
+      "hint": "所有同步代码执行完毕后，事件循环才会检查任务队列中的异步回调。即使 setTimeout 延迟为 0。"
+    }
+  ],
+  "promise": [
+    {
+      "id": "pr-01",
+      "title": "Promise 链式调用",
+      "description": "实现 delay(ms, value) 函数返回 Promise，在 ms 毫秒后 resolve(value)。\n然后用链式调用：\ndelay(100, 'Hello')\n  .then(result => result + ' World')\n  .then(result => console.log(result))\n——最终输出 'Hello World'",
+      "initialCode": "// 实现 delay 函数\nfunction delay(ms, value) {\n  \n  \n  \n}\n\n// 链式调用（在沙箱中模拟输出）\nconst steps = [];\n\ndelay(10, 'Hello')\n  .then(result => {\n    steps.push(result);\n    return result + ' World';\n  })\n  .then(result => {\n    steps.push(result);\n    console.log(result);\n  });\n\n// 等待完成\nsetTimeout(() => {\n  console.log('步骤记录：' + JSON.stringify(steps));\n}, 100);\n",
+      "testCases": [
+        { "input": "steps[steps.length - 1]", "expectedOutput": "\"Hello World\"" }
+      ],
+      "judgeType": "ai",
+      "hint": "return new Promise((resolve) => { setTimeout(() => resolve(value), ms); });"
+    },
+    {
+      "id": "pr-02",
+      "title": "Promise.all 并发请求",
+      "description": "用 Promise.all 并发获取多个数据源。\n假设有三个 fetchUser/fetchOrders/fetchStats 函数（已给出模拟版本），每个延迟不同时间。\n用 Promise.all 同时发起三个请求，输出总耗时和所有结果。",
+      "initialCode": "// 模拟异步请求\nfunction fetchUser() {\n  return new Promise(resolve => setTimeout(() => resolve({ id: 1, name: '小明' }), 100));\n}\nfunction fetchOrders() {\n  return new Promise(resolve => setTimeout(() => resolve(['订单A', '订单B']), 150));\n}\nfunction fetchStats() {\n  return new Promise(resolve => setTimeout(() => resolve({ total: 99 }), 80));\n}\n\nconst startTime = Date.now();\n\n// 用 Promise.all 并发请求\n\n\n\n\n\n// setTimeout 等待完成后输出\nsetTimeout(() => {\n  console.log('总耗时约：' + (Date.now() - startTime) + 'ms（应接近最慢的150ms而非330ms）');\n}, 200);\n",
+      "testCases": [],
+      "judgeType": "ai",
+      "hint": "Promise.all([fetchUser(), fetchOrders(), fetchStats()]).then(([user, orders, stats]) => ...)"
+    }
+  ],
+  "es6-features": [
+    {
+      "id": "es6-01",
+      "title": "解构赋值实战",
+      "description": "使用对象解构和数组解构完成数据提取。\n给定对象 user = { name: '小红', age: 20, scores: { math: 95, english: 88 } }。\n1. 用对象解构取出 name 和 age\n2. 用嵌套解构取出 math 和 english\n3. 给定数组 colors = ['red', 'green', 'blue']\n4. 用数组解构取出第一个和剩下的颜色\n5. console.log 输出所有提取的值",
+      "initialCode": "const user = { name: '小红', age: 20, scores: { math: 95, english: 88 } };\nconst colors = ['red', 'green', 'blue'];\n\n// 对象解构\n\n\n\n// 数组解构\n\n\n\n\n\n\n",
+      "testCases": [
+        { "input": "name", "expectedOutput": "\"小红\"" },
+        { "input": "age", "expectedOutput": "20" },
+        { "input": "math", "expectedOutput": "95" }
+      ],
+      "judgeType": "exact",
+      "hint": "const { name, age, scores: { math, english } } = user; const [first, ...rest] = colors;"
+    },
+    {
+      "id": "es6-02",
+      "title": "Set 数组去重",
+      "description": "用 Set 去除数组中的重复元素。\n给定数组 nums = [1, 2, 2, 3, 3, 3, 4, 5, 5]，用一行代码去重并按升序排列。\n输出去重后的数组。",
+      "initialCode": "const nums = [1, 2, 2, 3, 3, 3, 4, 5, 5];\n\n// 一行代码去重并排序\n\n\n\n",
+      "testCases": [
+        { "input": "JSON.stringify(unique)", "expectedOutput": "[1,2,3,4,5]" }
+      ],
+      "judgeType": "exact",
+      "hint": "[...new Set(nums)].sort((a,b) => a-b)"
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod-01",
+      "title": "模块导出导入模式",
+      "description": "模拟 ES Modules 的导入导出。\n请在同一个文件中模拟模块拆分：\n\n1. 创建一个 mathUtils 对象，包含 add(a,b)、multiply(a,b) 和常量 PI = 3.14159\n2. 模拟「从 mathUtils 导入 add 和 PI」— 用解构提取\n3. 用 add 计算 10 + 20，用 PI 计算圆的面积（PI * r * r，r=3）\n4. console.log 输出两个结果",
+      "initialCode": "// 模拟模块：mathUtils\nconst mathUtils = {\n  PI: 3.14159,\n  add(a, b) {\n    return a + b;\n  },\n  multiply(a, b) {\n    return a * b;\n  },\n};\n\n// 模拟命名导入：import { add, PI } from './mathUtils'\n\n\n\n// 使用导入的函数\n\n\n\n",
+      "testCases": [
+        { "input": "add(10, 20)", "expectedOutput": "30" }
+      ],
+      "judgeType": "exact",
+      "hint": "const { add, PI } = mathUtils;  圆的面积 = PI * r * r"
+    }
+  ],
+  "event-loop": [
+    {
+      "id": "el-01",
+      "title": "宏任务 vs 微任务执行顺序",
+      "description": "输出以下代码的执行顺序，理解宏任务和微任务的优先级：\n\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n\n——正确顺序是 1 → 4 → 3 → 2\n原因：同步代码先执行 → 微任务（Promise.then）→ 宏任务（setTimeout）",
+      "initialCode": "// 观察宏任务 vs 微任务\nconst output = [];\nconst origLog = console.log;\nconsole.log = (...args) => { output.push(String(args[0])); origLog(...args); };\n\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n\n// 等待所有异步完成\nsetTimeout(() => {\n  console.log = origLog;\n  console.log('执行顺序：' + output.join(' → '));\n  if (output.join('') === '1432') {\n    console.log('✅ 正确！微任务优先于宏任务');\n  }\n}, 50);\n",
+      "testCases": [],
+      "judgeType": "ai",
+      "hint": "每个宏任务执行完毕后，会清空所有微任务队列。Promise.then 是微任务，setTimeout 是宏任务。"
+    }
+  ],
+  "v8-engine": [
+    {
+      "id": "v8-01",
+      "title": "隐藏类优化实践",
+      "description": "理解 V8 的隐藏类（Hidden Class）优化。\n1. 编写一个 createUser 函数，以固定属性顺序返回对象 — 好（共享隐藏类）\n2. 编写一个 createUserBad 函数，先创建空对象再动态添加属性 — 坏（不同隐藏类）\n3. 分别调用两个函数，输出每个对象并标注哪种写法对 V8 更友好",
+      "initialCode": "// ✅ 好：固定属性顺序，共享隐藏类\nfunction createUser(name, age) {\n  \n  \n}\n\n// ❌ 差：动态添加属性，不同隐藏类\nfunction createUserBad(name, age) {\n  const obj = {};\n  \n  \n  return obj;\n}\n\nconst u1 = createUser('Alice', 25);\nconst u2 = createUser('Bob', 30);\nconst u3 = createUserBad('Charlie', 35);\n\nconsole.log('好写法创建的用户：', JSON.stringify(u1));\nconsole.log('好写法的第二个用户：', JSON.stringify(u2));\nconsole.log('差写法创建的用户：', JSON.stringify(u3));\nconsole.log('✅ 好写法使 u1 和 u2 共享隐藏类，属性访问更快');\n",
+      "testCases": [
+        { "input": "JSON.stringify(createUser('Test', 99))", "expectedOutput": "{\"name\":\"Test\",\"age\":99}" }
+      ],
+      "judgeType": "exact",
+      "hint": "直接 return { name, age } 比创建空对象后逐个赋值更好。属性顺序一致 = 共享隐藏类。"
+    }
+  ],
+  "performance": [
+    {
+      "id": "perf-01",
+      "title": "实现防抖函数 debounce",
+      "description": "实现 debounce(fn, delay) 函数。\n防抖：在事件停止触发 delay 毫秒后才执行 fn。适合搜索输入框场景。\n\n要求：\n1. debounce 返回一个新函数\n2. 多次快速调用返回的函数，只有最后一次调用在 delay 后生效\n3. 用闭包保存 timer 引用\n\n测试：模拟连续调用 3 次，只有最后一次应该执行。",
+      "initialCode": "// 实现 debounce\nfunction debounce(fn, delay) {\n  \n  \n  \n  \n}\n\n// 测试\nconst results = [];\nconst log = (msg) => results.push(msg);\nconst debouncedLog = debounce(log, 50);\n\ndebouncedLog('第1次调用');\ndebouncedLog('第2次调用');\ndebouncedLog('第3次调用');\n\n// 等待防抖完成\nsetTimeout(() => {\n  console.log('实际执行的调用次数：' + results.length);\n  console.log('执行的调用：' + results[0]);\n  if (results.length === 1) {\n    console.log('✅ 正确！只执行了最后一次调用');\n  }\n}, 200);\n",
+      "testCases": [],
+      "judgeType": "ai",
+      "hint": "let timer; return function(...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay); };"
+    }
+  ],
+  "design-patterns": [
+    {
+      "id": "dp-01",
+      "title": "单例模式实现",
+      "description": "实现一个单例模式（Singleton）。\n创建一个 getConfigManager 函数，保证全局只有一个 ConfigManager 实例。\nConfigManager 有一个 config 对象和 get(key) / set(key, value) 两个方法。\n\n多次调用 getConfigManager() 应该返回同一个实例。",
+      "initialCode": "// 实现单例模式\nconst getConfigManager = (function() {\n  // 在这里实现\n  \n  \n  \n})();\n\n// 测试\nconst cm1 = getConfigManager();\nconst cm2 = getConfigManager();\n\ncm1.set('theme', 'dark');\nconsole.log(cm2.get('theme')); // 应该输出 'dark'（同一个实例）\nconsole.log(cm1 === cm2); // true\n",
+      "testCases": [
+        { "input": "cm1 === cm2", "expectedOutput": "true" },
+        { "input": "cm2.get('theme')", "expectedOutput": "\"dark\"" }
+      ],
+      "judgeType": "exact",
+      "hint": "用 IIFE 创建闭包，在闭包中保存 instance 变量。首次调用创建实例，后续返回缓存的实例。"
+    }
+  ],
+  "typescript": [
+    {
+      "id": "ts-01",
+      "title": "TypeScript 类型注解",
+      "description": "模拟 TypeScript 的类型思维。\n给定一个用户数组，请用 JSDoc 风格注释 + JavaScript 实现类型安全的 getUserNames 函数。\n\n1. 定义 users 数组，每个元素有 id(number)、name(string)、active(boolean)\n2. 实现 getUserNames(users) 返回所有 active 用户的 name 数组\n3. 用 typeof 验证返回的每个元素是 string 类型",
+      "initialCode": "// 模拟 TypeScript 的类型思维\n\n/**\n * @param {Array<{id: number, name: string, active: boolean}>} users\n * @returns {string[]}\n */\nfunction getUserNames(users) {\n  // 过滤 active 用户，提取 name\n  \n  \n}\n\nconst users = [\n  { id: 1, name: 'Alice', active: true },\n  { id: 2, name: 'Bob', active: false },\n  { id: 3, name: 'Charlie', active: true },\n];\n\nconst names = getUserNames(users);\nconsole.log(names);\nconsole.log('所有元素都是 string 吗？', names.every(n => typeof n === 'string'));\n",
+      "testCases": [
+        { "input": "JSON.stringify(names)", "expectedOutput": "[\"Alice\",\"Charlie\"]" }
+      ],
+      "judgeType": "exact",
+      "hint": "users.filter(u => u.active).map(u => u.name)"
+    }
+  ]
+}
